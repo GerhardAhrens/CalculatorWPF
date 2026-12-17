@@ -28,19 +28,14 @@
             double watt = parameters[0].AsNumber();
             double volt = parameters[1].AsNumber();
 
-            if (watt < 0)
+            if (watt <= 0)
             {
-                throw new EvaluationException("Die Leistung darf nicht negativ sein.");
+                throw new EvaluationException("Die Leistung darf nicht negativ oder '0' sein.");
             }
 
-            if (volt < 0)
+            if (volt <= 0)
             {
-                throw new EvaluationException("Die Spannung darf nicht negativ sein.");
-            }
-
-            if (watt == 0)
-            {
-                throw new EvaluationException("Die Leistung darf nicht null sein.");
+                throw new EvaluationException("Die Spannung darf nicht negativ oder '0' sein.");
             }
 
             return watt / volt;

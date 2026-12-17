@@ -16,6 +16,13 @@
 
         public CalculatorEngine()
         {
+            _valueRegistry.Register("LEDrot", () => 2.0);
+            _valueRegistry.Register("LEDgelb", () => 2.0);
+            _valueRegistry.Register("LEDgruen", () => 2.2);
+            _valueRegistry.Register("LEDblau", () => 3.2);
+            _valueRegistry.Register("LEDhell", () => 20.0 / 1000);
+            _valueRegistry.Register("LEDmittel", () => 10.0 / 1000);
+            _valueRegistry.Register("LEDdunkel", () => 2.0 / 1000);
             _valueRegistry.Register("MwSt", () => 19);
             _valueRegistry.Register("PI", () => Math.PI);
             _valueRegistry.Register("E", () => Math.E);
@@ -54,6 +61,9 @@
             /* Elektro */
             this._functionRegistry.Register(new AmpereFunction());
             this._functionRegistry.Register(new LeistungFunction());
+            this._functionRegistry.Register(new LEDVorwiderstand());
+            this._functionRegistry.Register(new VorwiderstandE12());
+            this._functionRegistry.Register(new VorwiderstandE24());
 
             DataTable dtKunden = LadeKunden();
             DataTable dtArtikel = LadeArtikel();

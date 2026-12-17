@@ -74,6 +74,76 @@ namespace System.Windows.Calculator
             items.Add(new FormulaItem()
             {
                 Category = "Konstante",
+                Name = "LEDrot",
+                InsertText = "LEDrot",
+                Signature = "Number",
+                Description = "LED Rot",
+                Example = "LED Rot 2.0V"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDgelb",
+                InsertText = "LEDgelb",
+                Signature = "Number",
+                Description = "LED Gelb",
+                Example = "LED Gelb 2.0V"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDgruen",
+                InsertText = "LEDgruen",
+                Signature = "Number",
+                Description = "LED Grün",
+                Example = "LED Grün 2.2V"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDblau",
+                InsertText = "LEDblau",
+                Signature = "Number",
+                Description = "LED Blau",
+                Example = "LED Blau 3.2V"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDhell",
+                InsertText = "LEDhell",
+                Signature = "Number",
+                Description = "LED Helligkeit; hell",
+                Example = "LED Hell 20mA"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDmittel",
+                InsertText = "LEDmittel",
+                Signature = "Number",
+                Description = "LED Helligkeit; mittel",
+                Example = "LED Mittel 10mA"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
+                Name = "LEDdunkel",
+                InsertText = "LEDdunkel",
+                Signature = "Number",
+                Description = "LED Helligkeit; dunkel",
+                Example = "LED Dunkel 2mA"
+            });
+
+            items.Add(new FormulaItem()
+            {
+                Category = "Konstante",
                 Name = "M",
                 InsertText = "M"
             });
