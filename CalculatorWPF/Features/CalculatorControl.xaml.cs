@@ -7,7 +7,7 @@
     /// </summary>
     public partial class CalculatorControl : UserControl
     {
-        private readonly CalculatorViewModel _viewModel = new();
+        private readonly CalculatorViewModel _viewModel;
 
         private readonly ClassicCalculatorView _classicView;
         private readonly ExpressionCalculatorView _expressionView;
@@ -15,7 +15,9 @@
         public CalculatorControl()
         {
             this.InitializeComponent();
-            _viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
+            IFocusActionService focusService = new FocusActionService();
+            this._viewModel = new CalculatorViewModel(focusService);
+            this._viewModel.PropertyChanged += this.OnViewModelPropertyChanged;
             this._classicView = new ClassicCalculatorView();
             this._expressionView = new ExpressionCalculatorView();
 

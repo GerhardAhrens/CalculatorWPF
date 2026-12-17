@@ -2,6 +2,7 @@
 {
     using System.Reflection;
     using System.Windows;
+    using System.Windows.Controls;
     using System.Windows.Input;
 
     /// <summary>
@@ -41,7 +42,7 @@
             };
         }
 
-        private void OnLoaded(object sender, RoutedEventArgs e)
+        private async void OnLoaded(object sender, RoutedEventArgs e)
         {
 
             this.Items = GetFormulaDescriptionData().OrderBy(item => item.Category).ToList(); 
@@ -161,6 +162,18 @@
             });
 
             this.DataContext = this;
+
+            await Dispatcher.InvokeAsync(() =>
+            {
+                this.lvItems.SelectedIndex = 0;
+
+                var firstItem = this.lvItems.ItemContainerGenerator.ContainerFromIndex(this.lvItems.SelectedIndex) as ListViewItem;
+                if (firstItem != null)
+                {
+                    firstItem.Focus();
+                    Keyboard.Focus(firstItem);
+                }
+            }, System.Windows.Threading.DispatcherPriority.Background);
 
         }
 

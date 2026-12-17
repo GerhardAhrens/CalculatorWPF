@@ -19,13 +19,16 @@ namespace System.Windows.Calculator
     using System.Collections.ObjectModel;
     using System.Reflection;
     using System.Windows.Controls;
+    using System.Windows.Input;
 
     public class CalculatorViewModel : NotifyPropertyBase
     {
+        private readonly IFocusActionService _focusService;
         private readonly CalculatorEngine _engine = new();
 
-        public CalculatorViewModel ()
+        public CalculatorViewModel (IFocusActionService focusService)
         {
+            this._focusService = focusService;
             this.OpenFuncDialogF2Command = new CommandBase((param) => this.OnOpenFuncDialog(param));
             this.FuncENTERCommand = new CommandBase(() => this.OnEnterFunc());
 
@@ -190,6 +193,12 @@ namespace System.Windows.Calculator
             set => base.SetValue(value);
         }
 
+        public int CursorTrigger
+        {
+            get => base.GetValue<int>();
+            set => base.SetValue(value);
+        }
+
         public ObservableCollection<string> SearchSuggestions { get; }
 
 
@@ -214,7 +223,16 @@ namespace System.Windows.Calculator
                 return;
             }
 
-            this.ExpressionText = this.ExpressionText.Insert(this.ExpressionText.Length, item.InsertText);
+            if (this.ExpressionText.Length == 0)
+            {
+                this.ExpressionText = item.InsertText;
+            }
+            else
+            {
+                this.ExpressionText = this.ExpressionText.Insert(this.ExpressionText.Length - 1, item.InsertText);
+            }
+
+            this._focusService.MoveCursorToEndOfFocusedTextBox();
         }
 
         private void OnEnterFunc()
@@ -297,5 +315,22 @@ namespace System.Windows.Calculator
             };
         }
 
+    }
+
+    public interface IFocusActionService
+    {
+        void MoveCursorToEndOfFocusedTextBox();
+    }
+
+    public class FocusActionService : IFocusActionService
+    {
+        public void MoveCursorToEndOfFocusedTextBox()
+        {
+            if (Keyboard.FocusedElement is TextBox focusedTextBox)
+            {
+                focusedTextBox.CaretIndex = focusedTextBox.Text?.Length ?? 0;
+                focusedTextBox.ScrollToEnd();
+            }
+        }
     }
 }
